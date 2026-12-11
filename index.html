@@ -20,6 +20,7 @@ h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:40px;letter-sp
 h1 span{color:var(--accent)}
 .handle{color:var(--muted);font-size:14px;margin-top:4px}
 .bio{margin:18px auto 0;max-width:420px;line-height:1.7;font-size:15px}
+.terms{list-style:none;margin:16px auto 0;max-width:420px;text-align:left;font-size:13.5px;line-height:1.7;background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:10px;padding:12px 16px}.terms li+li{margin-top:4px}
 .gear{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
 .links{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .links a{text-decoration:none;font-size:14px;padding:9px 18px;border-radius:999px;background:var(--fg);color:var(--bg)}
@@ -34,6 +35,13 @@ figure:hover img{transform:scale(1.02)}
 .lb img{max-width:94vw;max-height:90vh;object-fit:contain}
 .lb button{position:absolute;background:none;border:0;color:#fff;font-size:30px;padding:16px;cursor:pointer;opacity:.8}
 .lb .x{top:6px;right:8px}.lb .p{left:4px}.lb .n{right:4px}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+.md.on{display:flex}
+.md .box{background:var(--bg);border-radius:16px;padding:24px 20px 16px;max-width:380px;width:100%;text-align:center}
+.md h2{font-size:17px;font-weight:600}
+.md .terms{margin-top:14px}
+.md .go{display:block;margin-top:18px;text-decoration:none;font-size:14px;padding:11px;border-radius:999px;background:var(--fg);color:var(--bg)}
+.md .close{margin-top:8px;background:none;border:0;color:var(--muted);font-size:13px;padding:8px;cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 48px;line-height:1.8;border-top:1px solid var(--line);max-width:1100px;margin:0 auto}
 </style>
 </head>
@@ -41,12 +49,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 48p
 <header>
   <div class="avatar">🍡</div>
   <h1>mochi<span>.</span>cos</h1>
-  <p class="handle">@mochi_cos</p>
-  <p class="bio">코스프레 전문으로 찍고 있어요 🎀<br>행사장·스튜디오에서 캐릭터가 살아나는 순간을 담아요.</p>
+  <p class="handle">@mochicosp</p>
+  <p class="bio">중부·남부권에서 활동하는 mochicos입니다.<br>인물만큼 배경도 중요한데, 알맞은 배경으로 살려드리려 노력해요.</p>
   <span class="gear">📷 Nikon Z6</span>
   <div class="links">
-    <a href="https://x.com/mochi_cos" target="_blank" rel="noopener">X 팔로우</a>
-    <a class="ghost" href="https://x.com/messages/compose" target="_blank" rel="noopener">코스 촬영 문의 DM</a>
+    <a href="https://x.com/mochicosp" target="_blank" rel="noopener">X 팔로우</a>
+    <a class="ghost" href="#" id="ask">코스 촬영 문의 DM</a>
   </div>
 </header>
 
@@ -57,6 +65,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 48p
   사진 속 본인이신데 삭제를 원하시면 DM 주세요. 바로 내려드릴게요.
 </footer>
 
+
+<div class="md" id="md">
+  <div class="box">
+    <h2>촬영 안내</h2>
+    <ul class="terms">
+      <li>👗 촬영 의상은 코스어분이 직접 준비해주세요.</li>
+      <li>🏠 결과물을 제 X·사이트에 올려도 괜찮으시면, 스튜디오 대여비는 제가 부담해요.</li>
+    </ul>
+    <a class="go" href="https://x.com/mochicosp" target="_blank" rel="noopener">확인했어요, DM 보내기</a>
+    <button class="close" id="mdx">닫기</button>
+  </div>
+</div>
 <div class="lb" id="lb">
   <button class="x" aria-label="닫기">✕</button>
   <button class="p" aria-label="이전">‹</button>
@@ -66,6 +86,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 48p
 
 <script src="photos.js"></script>
 <script>
+const md=document.getElementById('md');
+document.getElementById('ask').onclick=e=>{e.preventDefault();md.classList.add('on')};
+document.getElementById('mdx').onclick=()=>md.classList.remove('on');
+md.onclick=e=>{if(e.target===md)md.classList.remove('on')};
 const list = (window.PHOTOS || []).slice().reverse(); // 최신 사진이 위로
 const grid = document.getElementById('grid'), lb = document.getElementById('lb'), big = lb.querySelector('img');
 let cur = 0;
